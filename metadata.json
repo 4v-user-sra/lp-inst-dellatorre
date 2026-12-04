@@ -1,0 +1,6 @@
+{
+  "name": "Dellatorre Máquinas Pesadas",
+  "description": "Pátio próprio de 2.550 m² em Palmas – TO (TO-050). Compra, venda, troca e consignação de pás carregadeiras, retroescavadeiras, tratores e caminhões para todo o Brasil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
