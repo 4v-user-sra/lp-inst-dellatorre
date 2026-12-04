@@ -1,4 +1,8 @@
-import { WHATSAPP_NUMBER } from "../data/dellatorre.ts";
+import {
+  WHATSAPP_NUMBER,
+  type CatalogFilterId,
+  type MachineListing,
+} from "../data/dellatorre.ts";
 
 export interface QuickLeadValues {
   name: string;
@@ -38,6 +42,25 @@ export function validateQuickLead(values: QuickLeadValues): QuickLeadErrors {
   }
 
   return errors;
+}
+
+export function filterMachinesByCategory(
+  machines: MachineListing[],
+  filterId: CatalogFilterId
+): MachineListing[] {
+  if (filterId === "todas") {
+    return machines;
+  }
+  return machines.filter((machine) => machine.categoryId === filterId);
+}
+
+export function buildMachineInterestWhatsAppUrl(
+  machineName: string,
+  price: string,
+  phoneNumber: string = WHATSAPP_NUMBER
+): string {
+  const message = `Olá! Vi no site a ${machineName} (${price}) e tenho interesse. Ainda está disponível?`;
+  return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 }
 
 export function buildCategoryWhatsAppUrl(

@@ -10,9 +10,10 @@ import { CatalogSection } from "./components/CatalogSection";
 import { DifferentialsAndSteps } from "./components/DifferentialsAndSteps";
 import { LogisticsAndAbout } from "./components/LogisticsAndAbout";
 import { ConditionsAndFaq } from "./components/ConditionsAndFaq";
+import { LocationSections } from "./components/LocationSections";
 import { ContactSection } from "./components/ContactSection";
 import { SiteFooter } from "./components/SiteFooter";
-import type { CatalogCategoryId } from "./data/dellatorre";
+import type { CatalogFilterId } from "./data/dellatorre";
 import {
   createInitialQuickLead,
   type QuickLeadValues,
@@ -20,7 +21,7 @@ import {
 
 export default function App() {
   const [activeCategory, setActiveCategory] =
-    useState<CatalogCategoryId>("pas-carregadeiras");
+    useState<CatalogFilterId>("todas");
   const [quickLead, setQuickLead] = useState<QuickLeadValues>(() =>
     createInitialQuickLead()
   );
@@ -55,6 +56,7 @@ export default function App() {
         <DifferentialsAndSteps />
         <LogisticsAndAbout onSimulateFreight={handleSimulateFreight} />
         <ConditionsAndFaq onSelectConsignment={handleSelectConsignment} />
+        <LocationSections />
         <ContactSection
           values={quickLead}
           onChange={setQuickLead}

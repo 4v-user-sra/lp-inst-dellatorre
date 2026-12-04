@@ -2,7 +2,6 @@ import { useState, type FormEvent } from "react";
 import {
   CheckCircle2,
   Clock,
-  ExternalLink,
   MapPin,
   MessageCircle,
   ShieldCheck,
@@ -77,7 +76,7 @@ export function ContactSection({
       <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
         <div className="min-w-0">
           <div className="text-[11.5px] font-bold tracking-[3px] text-[#FFC20E] uppercase">
-            LOCALIZAÇÃO E CONTATO
+            ATENDIMENTO DIRETO
           </div>
           <h2 className="font-display-saira font-black text-[32px] md:text-[42px] leading-[1.04] mt-3 uppercase">
             Fale direto com o pátio em Palmas
@@ -100,7 +99,14 @@ export function ContactSection({
           <div className="mt-8 text-[14px] leading-[1.85] text-[#BDBDBD] space-y-2">
             <div className="flex items-start gap-2.5">
               <MapPin size={16} className="text-[#FFC20E] shrink-0 mt-1" aria-hidden="true" />
-              <span>{YARD_LOCATION_FULL}</span>
+              <a
+                href={GOOGLE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#BDBDBD] hover:text-[#FFC20E] underline decoration-[#FFC20E]/60 underline-offset-4 transition-colors"
+              >
+                {YARD_LOCATION_FULL}
+              </a>
             </div>
             <div className="flex items-start gap-2.5">
               <Clock size={16} className="text-[#FFC20E] shrink-0 mt-1" aria-hidden="true" />
@@ -132,27 +138,6 @@ export function ContactSection({
               </a>
             </div>
           </div>
-
-          <a
-            href={GOOGLE_MAPS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-7 rounded-lg border border-[#2A2A2A] bg-[#161616] hover:border-[#FFC20E] transition-colors p-5 flex items-center justify-between gap-4 group"
-          >
-            <div>
-              <div className="text-[11px] font-bold tracking-[2px] text-[#FFC20E] uppercase">
-                POLO DAS CONCESSIONÁRIAS · TO-050
-              </div>
-              <div className="text-[15px] font-bold text-white mt-1">
-                Abrir rota no Google Maps
-              </div>
-            </div>
-            <ExternalLink
-              size={18}
-              className="text-[#FFC20E] shrink-0"
-              aria-hidden="true"
-            />
-          </a>
         </div>
 
         {/* Formulário Enxuto para WhatsApp */}

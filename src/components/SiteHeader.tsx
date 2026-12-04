@@ -45,14 +45,15 @@ export function SiteHeader() {
         <div className="max-w-[1200px] mx-auto px-6 py-3.5 flex items-center justify-between gap-6">
           <a
             href="#topo"
-            className="no-underline flex flex-col leading-none focus-visible:outline-2 focus-visible:outline-[#FFC20E] focus-visible:outline-offset-4 rounded-sm shrink-0"
+            className="no-underline inline-flex items-center focus-visible:outline-2 focus-visible:outline-[#FFC20E] focus-visible:outline-offset-4 rounded-sm shrink-0"
           >
-            <span className="font-display-saira font-black text-[26px] text-white tracking-[0.5px]">
-              DELLATORRE
-            </span>
-            <span className="text-[9.5px] font-bold tracking-[3px] text-[#FFC20E] mt-1">
-              MÁQUINAS PESADAS
-            </span>
+            <img
+              src="/assets/aistudio/image_0fbcc7f7.png"
+              alt="Dellatorre Máquinas Pesadas"
+              width={189}
+              height={45}
+              className="h-[40px] sm:h-[44px] w-auto object-contain block"
+            />
           </a>
 
           <nav

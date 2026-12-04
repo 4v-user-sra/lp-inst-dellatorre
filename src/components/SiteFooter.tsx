@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { MessageCircle, X } from "lucide-react";
 import {
-  CATALOG_CATEGORIES,
+  CATALOG_FILTER_OPTIONS,
   COMPANY_CNPJ,
   COMPANY_LEGAL_NAME,
   INSTAGRAM_HANDLE,
@@ -9,12 +9,12 @@ import {
   LANDLINE_DISPLAY,
   WHATSAPP_DISPLAY,
   YARD_LOCATION_SHORT,
-  type CatalogCategoryId,
+  type CatalogFilterId,
 } from "../data/dellatorre";
 import { buildWhatsAppUrl } from "../utils/contactForm";
 
 interface SiteFooterProps {
-  onSelectCategoryFromFooter: (categoryId: CatalogCategoryId) => void;
+  onSelectCategoryFromFooter: (categoryId: CatalogFilterId) => void;
 }
 
 type LegalModalType = "privacy" | "terms" | null;
@@ -47,16 +47,18 @@ export function SiteFooter({ onSelectCategoryFromFooter }: SiteFooterProps) {
               aria-label="Categorias do rodapé"
               className="flex flex-col items-start gap-1"
             >
-              {CATALOG_CATEGORIES.map((category) => (
-                <a
-                  key={category.id}
-                  href="#estoque"
-                  onClick={() => onSelectCategoryFromFooter(category.id)}
-                  className="text-[#BDBDBD] hover:text-[#FFC20E] transition-colors"
-                >
-                  {category.label}
-                </a>
-              ))}
+              {CATALOG_FILTER_OPTIONS.filter((c) => c.id !== "todas").map(
+                (category) => (
+                  <a
+                    key={category.id}
+                    href="#estoque"
+                    onClick={() => onSelectCategoryFromFooter(category.id)}
+                    className="text-[#BDBDBD] hover:text-[#FFC20E] transition-colors"
+                  >
+                    {category.label}
+                  </a>
+                )
+              )}
             </nav>
           </div>
 

@@ -1,13 +1,16 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { MACHINE_INVENTORY } from "../data/dellatorre.ts";
 import {
   buildCategoryWhatsAppUrl,
+  buildMachineInterestWhatsAppUrl,
   buildWhatsAppUrl,
   createInitialQuickLead,
+  filterMachinesByCategory,
   validateQuickLead,
 } from "./contactForm.ts";
 
-describe("WhatsApp quick lead & category link utilities", () => {
+describe("WhatsApp quick lead, inventory filtering & inquiry link utilities", () => {
   it("validates quick lead fields without requiring long bureaucratic inputs", () => {
     const emptyErrors = validateQuickLead(createInitialQuickLead());
     assert.ok(emptyErrors.name);
@@ -22,6 +25,49 @@ describe("WhatsApp quick lead & category link utilities", () => {
       need: "Quero cotar frete de retorno e vídeo da Komatsu WA200.",
     });
     assert.deepEqual(validErrors, {});
+  });
+
+  it("builds exact machine interest WhatsApp URLs with machine name and price", () => {
+    const url = buildMachineInterestWhatsAppUrl(
+      "Komatsu WA200 2021",
+      "R$ 479.990"
+    );
+    assert.ok(url.startsWith("https://wa.me/5563992362052?text="));
+    const decoded = decodeURIComponent(url.split("?text=")[1]);
+    assert.equal(
+      decoded,
+      "Olá! Vi no site a Komatsu WA200 2021 (R$ 479.990) e tenho interesse. Ainda está disponível?"
+    );
+  });
+
+  it("filters the 10-machine inventory accurately by category", () => {
+    assert.equal(MACHINE_INVENTORY.length, 10);
+    assert.equal(filterMachinesByCategory(MACHINE_INVENTORY, "todas").length, 10);
+    assert.equal(
+      filterMachinesByCategory(MACHINE_INVENTORY, "pas-carregadeiras").length,
+      3
+    );
+    assert.equal(
+      filterMachinesByCategory(MACHINE_INVENTORY, "retroescavadeiras").length,
+      3
+    );
+    assert.equal(
+      filterMachinesByCategory(MACHINE_INVENTORY, "tratores-agricolas").length,
+      2
+    );
+    assert.equal(
+      filterMachinesByCategory(MACHINE_INVENTORY, "escavadeiras").length,
+      1
+    );
+    assert.equal(
+      filterMachinesByCategory(MACHINE_INVENTORY, "caminhoes").length,
+      1
+    );
+
+    for (const machine of MACHINE_INVENTORY) {
+      assert.ok(machine.photos.length >= 4);
+      assert.ok(machine.highlights.length >= 2);
+    }
   });
 
   it("builds prefilled category and machine inquiry WhatsApp URLs", () => {

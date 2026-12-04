@@ -3,35 +3,30 @@ export interface MetricItem {
   label: string;
 }
 
-export type CatalogCategoryId =
+export type MachineCategoryId =
   | "pas-carregadeiras"
   | "retroescavadeiras"
-  | "linha-pesada"
-  | "tratores-compactos"
-  | "caminhoes-carretas"
-  | "trocas-oportunidades";
+  | "tratores-agricolas"
+  | "escavadeiras"
+  | "caminhoes";
+
+export type CatalogFilterId = "todas" | MachineCategoryId;
+
+export interface CatalogFilterOption {
+  id: CatalogFilterId;
+  label: string;
+}
 
 export interface MachineListing {
   id: string;
-  badge: string;
-  title: string;
-  meta: string;
-  specs: string[];
-  price: string;
-  whatsappLabel: string;
-  whatsappTopic: string;
-}
-
-export interface CatalogCategory {
-  id: CatalogCategoryId;
-  label: string;
-  shortLabel: string;
+  categoryId: MachineCategoryId;
+  categoryLabel: string;
+  name: string;
+  year: number;
+  highlights: string[];
   description: string;
-  items: MachineListing[];
-  wildcardTitle: string;
-  wildcardDescription: string;
-  wildcardCta: string;
-  wildcardTopic: string;
+  price: string;
+  photos: string[];
 }
 
 export interface DifferentialItem {
@@ -115,272 +110,215 @@ export const METRICS: MetricItem[] = [
   },
 ];
 
-export const CATALOG_CATEGORIES: CatalogCategory[] = [
+export const CATALOG_FILTER_OPTIONS: CatalogFilterOption[] = [
+  { id: "todas", label: "Todas" },
+  { id: "pas-carregadeiras", label: "Pás carregadeiras" },
+  { id: "retroescavadeiras", label: "Retroescavadeiras" },
+  { id: "tratores-agricolas", label: "Tratores agrícolas" },
+  { id: "escavadeiras", label: "Escavadeiras" },
+  { id: "caminhoes", label: "Caminhões" },
+];
+
+export const MACHINE_INVENTORY: MachineListing[] = [
   {
-    id: "pas-carregadeiras",
-    label: "Pás Carregadeiras",
-    shortLabel: "Pás Carregadeiras",
+    id: "komatsu-wa200-2021",
+    categoryId: "pas-carregadeiras",
+    categoryLabel: "Pá carregadeira",
+    name: "Komatsu WA200",
+    year: 2021,
+    highlights: ["Ano 2021", "1.600 horas", "Pneus em ótimo estado"],
     description:
-      "Versatilidade para agronegócio, calcário, desmatamento, usinas e construção.",
-    items: [
-      {
-        id: "komatsu-wa200-2021",
-        badge: "BAIXO HORÍMETRO",
-        title: "Komatsu WA200",
-        meta: "Ano 2021 · 1.600 horas",
-        specs: [
-          "Totalmente revisada e pronta",
-          "Cabine fechada com ar",
-          "Pneus em excelente estado",
-        ],
-        price: "R$ 499.990,00",
-        whatsappLabel: "Negociar no WhatsApp",
-        whatsappTopic: "Pá Carregadeira Komatsu WA200 (2021)",
-      },
-      {
-        id: "case-721-2014",
-        badge: "ALTA PRODUTIVIDADE",
-        title: "Case 721E / 721",
-        meta: "Ano 2014 · Cabine fechada",
-        specs: [
-          "Força para fazenda e britagem",
-          "Hidráulica e transmissão revisadas",
-          "Ar-condicionado operacional",
-        ],
-        price: "R$ 320.000,00",
-        whatsappLabel: "Negociar no WhatsApp",
-        whatsappTopic: "Pá Carregadeira Case 721E / 721 (2014)",
-      },
-      {
-        id: "fiatallis-fr12-1996",
-        badge: "MECÂNICA RESTAURADA",
-        title: "Fiatallis FR12 (4x4)",
-        meta: "Ano 1996 · 13 Toneladas",
-        specs: [
-          "Motor MWM 6 cil. e câmbio novos",
-          "4 pneus novos e pintura nova",
-          "Manutenção simples sem eletrônica",
-        ],
-        price: "R$ 190.000,00",
-        whatsappLabel: "Negociar no WhatsApp",
-        whatsappTopic: "Pá Carregadeira Fiatallis FR12 Restaurada (1996)",
-      },
+      "Pá carregadeira Komatsu WA200 em estado de nova: apenas 1.600 horas de uso, impecável e totalmente revisada. Pneus em ótimo estado e pronta para trabalhar.",
+    price: "R$ 479.990",
+    photos: [
+      "/images/estoque/komatsu-wa200-2021/01.jpg",
+      "/images/estoque/komatsu-wa200-2021/02.jpg",
+      "/images/estoque/komatsu-wa200-2021/03.jpg",
+      "/images/estoque/komatsu-wa200-2021/04.jpg",
+      "/images/estoque/komatsu-wa200-2021/05.jpg",
+      "/images/estoque/komatsu-wa200-2021/06.jpg",
     ],
-    wildcardTitle: "Procurando outro modelo ou ano?",
-    wildcardDescription:
-      "Recebemos unidades Cat, Komatsu, Case, Volvo e XCMG toda semana no pátio.",
-    wildcardCta: "Pedir catálogo do dia",
-    wildcardTopic: "Catálogo completo de Pás Carregadeiras disponíveis hoje",
   },
   {
-    id: "retroescavadeiras",
-    label: "Retroescavadeiras",
-    shortLabel: "Retroescavadeiras",
+    id: "komatsu-wa200-2012",
+    categoryId: "pas-carregadeiras",
+    categoryLabel: "Pá carregadeira",
+    name: "Komatsu WA200",
+    year: 2012,
+    highlights: ["Ano 2012", "Mecânica revisada", "Hidráulico perfeito"],
     description:
-      "Multiuso para fazendas, construtoras, saneamento e pátios de materiais.",
-    items: [
-      {
-        id: "retro-4x4-cabine-fechada",
-        badge: "GIRO RÁPIDO",
-        title: "Retroescavadeiras 4x4 Cabine Fechada",
-        meta: "Case 580N · Cat 416E/F · JCB 3CX",
-        specs: [
-          "Tração 4x4 com ar-condicionado",
-          "Embuchamento e hidráulica conferidos",
-          "Vistoria ao vivo por chamada de vídeo",
-        ],
-        price: "R$ 240.000 a R$ 310.000",
-        whatsappLabel: "Consultar disponíveis",
-        whatsappTopic: "Retroescavadeiras 4x4 Cabine Fechada disponíveis hoje",
-      },
-      {
-        id: "retro-4x4-aberta",
-        badge: "CUSTO-BENEFÍCIO",
-        title: "Retroescavadeiras 4x4 Cabine Aberta",
-        meta: "Randon · Case · Caterpillar",
-        specs: [
-          "Revisadas para obras rurais e valas",
-          "Motor e conversor testados no pátio",
-          "Aceitamos veículo ou máquina na troca",
-        ],
-        price: "A partir de R$ 200.000",
-        whatsappLabel: "Consultar disponíveis",
-        whatsappTopic: "Retroescavadeiras 4x4 Cabine Aberta disponíveis hoje",
-      },
+      "Pá carregadeira Komatsu WA200 muito conservada, com mecânica revisada e sistema hidráulico perfeito. Pronta para trabalhar.",
+    price: "R$ 220.000",
+    photos: [
+      "/images/estoque/komatsu-wa200-2012/01.jpg",
+      "/images/estoque/komatsu-wa200-2012/02.jpg",
+      "/images/estoque/komatsu-wa200-2012/03.jpg",
+      "/images/estoque/komatsu-wa200-2012/04.jpg",
+      "/images/estoque/komatsu-wa200-2012/05.jpg",
     ],
-    wildcardTitle: "Giro médio de 3 a 5 dias",
-    wildcardDescription:
-      "Peça no WhatsApp os vídeos das unidades que acabaram de entrar no pátio.",
-    wildcardCta: "Ver vídeos de hoje",
-    wildcardTopic: "Vídeos das Retroescavadeiras disponíveis hoje no pátio",
   },
   {
-    id: "linha-pesada",
-    label: "Linha Amarela Pesada",
-    shortLabel: "Linha Pesada",
+    id: "case-721e-2014",
+    categoryId: "pas-carregadeiras",
+    categoryLabel: "Pá carregadeira",
+    name: "Case 721E",
+    year: 2014,
+    highlights: ["Ano 2014", "11.000 horas", "183 hp", "4x4"],
     description:
-      "Patrols, escavadeiras e tratores de esteira para estradas, barragens e terraplenagem.",
-    items: [
-      {
-        id: "fiatallis-fg70-1996",
-        badge: "ESTRADAS & TERRAPLENAGEM",
-        title: "Motoniveladora Fiatallis FG70",
-        meta: "Ano 1996 · Articulada",
-        specs: [
-          "Mecânica robusta de fácil manutenção",
-          "Ideal para estradas de fazenda e obras",
-          "Revisada e pronta para embarque",
-        ],
-        price: "R$ 170.000,00",
-        whatsappLabel: "Solicitar vídeo",
-        whatsappTopic: "Motoniveladora Fiatallis FG70 (1996)",
-      },
-      {
-        id: "cat-d4-1984",
-        badge: "FORÇA BRUTA",
-        title: "Trator de Esteira Cat D4",
-        meta: "Ano 1984 · Mecânica confiável",
-        specs: [
-          "Para limpeza de área e represas",
-          "Material rodante e hidráulica revisados",
-          "Liberado para teste com seu mecânico",
-        ],
-        price: "R$ 129.990,00",
-        whatsappLabel: "Solicitar vídeo",
-        whatsappTopic: "Trator de Esteira Caterpillar D4 (1984)",
-      },
+      "Motor Case 6,7 L de 6 cilindros turbo, 183 hp, tração 4x4 e 15.026 kg de peso operacional. Articulada, com operação por joystick, 4 pneus novos e pronta para trabalhar.",
+    price: "R$ 399.990",
+    photos: [
+      "/images/estoque/case-721e-2014/01.jpg",
+      "/images/estoque/case-721e-2014/02.jpg",
+      "/images/estoque/case-721e-2014/03.jpg",
+      "/images/estoque/case-721e-2014/04.jpg",
+      "/images/estoque/case-721e-2014/05.jpg",
+      "/images/estoque/case-721e-2014/06.jpg",
     ],
-    wildcardTitle: "Escavadeiras, Rolos e Outras Patrols",
-    wildcardDescription:
-      "Consulte disponibilidade imediata de máquinas pesadas Cat, Case e New Holland.",
-    wildcardCta: "Consultar linha pesada",
-    wildcardTopic: "Estoque de Linha Amarela Pesada (Escavadeiras, Patrols e Rolos)",
   },
   {
-    id: "tratores-compactos",
-    label: "Tratores & Compactos",
-    shortLabel: "Tratores & Minis",
+    id: "john-deere-310l-2020",
+    categoryId: "retroescavadeiras",
+    categoryLabel: "Retroescavadeira",
+    name: "John Deere 310L",
+    year: 2020,
+    highlights: ["Ano 2020", "4.000 horas", "4x4", "Cabine com ar"],
     description:
-      "Preparo de solo, plantio, confinamento e agilidade para espaços reduzidos.",
-    items: [
-      {
-        id: "case-maxxum-180",
-        badge: "ALTA POTÊNCIA",
-        title: "Case IH Maxxum 180 (4x4)",
-        meta: "Ano 2012 · 5.000h · 180 cv",
-        specs: [
-          "Cabinado original com ar",
-          "Pronto para grade pesada e plantio",
-          "Entrega para todo o país",
-        ],
-        price: "R$ 219.990,00",
-        whatsappLabel: "Ver vídeo e detalhes",
-        whatsappTopic: "Trator Agrícola Case IH Maxxum 180 (2012)",
-      },
-      {
-        id: "mini-carregadeiras-2013",
-        badge: "BAIXAS HORAS",
-        title: "Minicarregadeiras Case SR150 & Terex",
-        meta: "Ano 2013 · A partir de 2.800h",
-        specs: [
-          "Agilidade em obras, galpões e granjas",
-          "Baixo consumo e transporte simples",
-          "Testadas e revisadas em Palmas",
-        ],
-        price: "A partir de R$ 109.990,00",
-        whatsappLabel: "Consultar unidades",
-        whatsappTopic: "Minicarregadeiras Case SR150 / Terex TSR50 (2013)",
-      },
+      "Toda original, com cabine fechada com ar-condicionado, engate para implementos traseiros e pneus traseiros novos. Excelente estado de conservação.",
+    price: "R$ 249.990",
+    photos: [
+      "/images/estoque/john-deere-310l-2020/01.jpg",
+      "/images/estoque/john-deere-310l-2020/02.jpg",
+      "/images/estoque/john-deere-310l-2020/03.jpg",
+      "/images/estoque/john-deere-310l-2020/04.jpg",
+      "/images/estoque/john-deere-310l-2020/05.jpg",
+      "/images/estoque/john-deere-310l-2020/06.jpg",
     ],
-    wildcardTitle: "Outros Tratores e Implementos",
-    wildcardDescription:
-      "Confira as entradas semanais de John Deere, Valtra, Massey e New Holland.",
-    wildcardCta: "Consultar linha agrícola",
-    wildcardTopic: "Catálogo completo da linha agrícola e compactos",
   },
   {
-    id: "caminhoes-carretas",
-    label: "Caminhões & Carretas",
-    shortLabel: "Caminhões",
+    id: "john-deere-310k-2014",
+    categoryId: "retroescavadeiras",
+    categoryLabel: "Retroescavadeira",
+    name: "John Deere 310K",
+    year: 2014,
+    highlights: ["Ano 2014", "7.800 horas", "4x4", "Ar-condicionado"],
     description:
-      "Cavalos mecânicos, caçambas, bicaçambas e utilitários diesel para transporte pesado.",
-    items: [
-      {
-        id: "iveco-stralis-740",
-        badge: "CONJUNTO QUITADO",
-        title: "Iveco Stralis 740 (6x4) + Bicaçamba",
-        meta: "Ano 2008 · Câmbio manual",
-        specs: [
-          "Traçado 6x4 para minério e calcário",
-          "Bicaçamba Noma/Randon em ótimo estado",
-          "Negociação completa ou separada",
-        ],
-        price: "Sob consulta",
-        whatsappLabel: "Consultar conjunto",
-        whatsappTopic: "Conjunto Iveco Stralis 740 + Bicaçamba (2008)",
-      },
-      {
-        id: "caminhoes-utilitarios-diesel",
-        badge: "PESADOS & APOIO",
-        title: "Caçambas, Cavalos & Utilitários Diesel",
-        meta: "Incluindo Ford Transit 2.2 Diesel",
-        specs: [
-          "Para logística rural, obra e frete",
-          "Linha leve a partir de R$ 90.000",
-          "Documentação pronta para transferir",
-        ],
-        price: "A partir de R$ 90.000,00",
-        whatsappLabel: "Ver lista de caminhões",
-        whatsappTopic: "Lista de caminhões, caçambas e carretas no pátio",
-      },
+      "Retroescavadeira muito bem conservada e revisada, com tração 4x4 e cabine com ar-condicionado. Pronta para trabalhar.",
+    price: "R$ 189.990",
+    photos: [
+      "/images/estoque/john-deere-310k-2014/01.jpg",
+      "/images/estoque/john-deere-310k-2014/02.jpg",
+      "/images/estoque/john-deere-310k-2014/03.jpg",
+      "/images/estoque/john-deere-310k-2014/04.jpg",
+      "/images/estoque/john-deere-310k-2014/05.jpg",
+      "/images/estoque/john-deere-310k-2014/06.jpg",
     ],
-    wildcardTitle: "Cavalos trucados e carretas prancha",
-    wildcardDescription:
-      "Solicite fotos, laudos e condições de pagamento dos caminhões disponíveis.",
-    wildcardCta: "Consultar caminhões",
-    wildcardTopic: "Estoque completo de caminhões pesados e carretas",
   },
   {
-    id: "trocas-oportunidades",
-    label: "Trocas & Oportunidades",
-    shortLabel: "Oportunidades",
+    id: "case-580n-2014",
+    categoryId: "retroescavadeiras",
+    categoryLabel: "Retroescavadeira",
+    name: "Case 580N",
+    year: 2014,
+    highlights: ["Ano 2014", "4x4", "Diesel"],
     description:
-      "Caminhonetes e veículos de troca revisados, aceitos em negociações do pátio.",
-    items: [
-      {
-        id: "caminhonetes-repasse",
-        badge: "PROCEDÊNCIA VERIFICADA",
-        title: "Caminhonetes & Utilitários",
-        meta: "Hilux · S10 · Ranger · Amarok",
-        specs: [
-          "Recebidos em negociações de máquinas",
-          "Avaliação prévia e histórico claro",
-          "Preços competitivos de repasse",
-        ],
-        price: "Consulte disponibilidade",
-        whatsappLabel: "Consultar veículos",
-        whatsappTopic: "Caminhonetes e veículos de oportunidade no pátio",
-      },
-      {
-        id: "avaliacao-seu-usado",
-        badge: "USE COMO ENTRADA",
-        title: "Avaliamos seu Veículo ou Máquina",
-        meta: "Negociação direta com os sócios",
-        specs: [
-          "Aceitamos caminhonetes e carros",
-          "Equipamentos menores entram na troca",
-          "Avaliação rápida pelo WhatsApp",
-        ],
-        price: "Resposta no mesmo dia",
-        whatsappLabel: "Enviar para avaliação",
-        whatsappTopic: "Quero avaliar meu veículo ou máquina para troca",
-      },
+      "Robusta e confiável, com mecânica forte e sistema hidráulico eficiente. Ideal para obras, terraplenagem, construção civil e serviços em geral.",
+    price: "R$ 179.990",
+    photos: [
+      "/images/estoque/case-580n-2014/01.jpg",
+      "/images/estoque/case-580n-2014/02.jpg",
+      "/images/estoque/case-580n-2014/03.jpg",
+      "/images/estoque/case-580n-2014/04.jpg",
     ],
-    wildcardTitle: "Tem um usado para entrar na troca?",
-    wildcardDescription:
-      "Envie fotos e ano pelo WhatsApp para avaliação direta com os proprietários.",
-    wildcardCta: "Avaliar meu usado",
-    wildcardTopic: "Avaliação de veículo ou máquina para troca",
+  },
+  {
+    id: "valtra-bh154-2020",
+    categoryId: "tratores-agricolas",
+    categoryLabel: "Trator agrícola",
+    name: "Valtra BH154",
+    year: 2020,
+    highlights: ["Ano 2020", "2.500 horas"],
+    description:
+      "Trator agrícola em estado de novo, com baixas horas de uso e conservação excelente. Ótima opção para operações agrícolas.",
+    price: "R$ 249.990",
+    photos: [
+      "/images/estoque/valtra-bh154-2020/01.jpg",
+      "/images/estoque/valtra-bh154-2020/02.jpg",
+      "/images/estoque/valtra-bh154-2020/03.jpg",
+      "/images/estoque/valtra-bh154-2020/04.jpg",
+      "/images/estoque/valtra-bh154-2020/05.jpg",
+      "/images/estoque/valtra-bh154-2020/06.jpg",
+    ],
+  },
+  {
+    id: "case-ih-puma-230-2018",
+    categoryId: "tratores-agricolas",
+    categoryLabel: "Trator agrícola",
+    name: "Case IH Puma 230",
+    year: 2018,
+    highlights: ["Ano 2018", "10.000 horas", "4x4"],
+    description:
+      "Trator agrícola muito bem conservado, com mecânica forte e robusta e tração 4x4. Pronto para trabalhar.",
+    price: "R$ 199.990",
+    photos: [
+      "/images/estoque/case-ih-puma-230-2018/01.jpg",
+      "/images/estoque/case-ih-puma-230-2018/02.jpg",
+      "/images/estoque/case-ih-puma-230-2018/03.jpg",
+      "/images/estoque/case-ih-puma-230-2018/04.jpg",
+      "/images/estoque/case-ih-puma-230-2018/05.jpg",
+      "/images/estoque/case-ih-puma-230-2018/06.jpg",
+    ],
+  },
+  {
+    id: "caterpillar-320d2-2014",
+    categoryId: "escavadeiras",
+    categoryLabel: "Escavadeira",
+    name: "Caterpillar 320D2",
+    year: 2014,
+    highlights: ["Ano 2014", "10.300 horas", "Rodantes novos"],
+    description:
+      "Escavadeira hidráulica em ótimo estado de conservação, totalmente revisada e com rodantes novos. Equipada e pronta para trabalhar.",
+    price: "R$ 399.990",
+    photos: [
+      "/images/estoque/caterpillar-320d2-2014/01.jpg",
+      "/images/estoque/caterpillar-320d2-2014/02.jpg",
+      "/images/estoque/caterpillar-320d2-2014/03.jpg",
+      "/images/estoque/caterpillar-320d2-2014/04.jpg",
+      "/images/estoque/caterpillar-320d2-2014/05.jpg",
+      "/images/estoque/caterpillar-320d2-2014/06.jpg",
+    ],
+  },
+  {
+    id: "vw-13180-bau-2022",
+    categoryId: "caminhoes",
+    categoryLabel: "Caminhão",
+    name: "Volkswagen 13.180 Baú Trucado",
+    year: 2022,
+    highlights: ["Ano 2022", "340.000 km", "Pneus novos"],
+    description:
+      "Caminhão baú trucado sem detalhes, com pneus novos, câmbio manual e direção hidráulica. IPVA pago, quitado e pronto para trabalhar.",
+    price: "R$ 294.990",
+    photos: [
+      "/images/estoque/vw-13180-bau-2022/01.jpg",
+      "/images/estoque/vw-13180-bau-2022/02.jpg",
+      "/images/estoque/vw-13180-bau-2022/03.jpg",
+      "/images/estoque/vw-13180-bau-2022/04.jpg",
+      "/images/estoque/vw-13180-bau-2022/05.jpg",
+      "/images/estoque/vw-13180-bau-2022/06.jpg",
+      "/images/estoque/vw-13180-bau-2022/07.jpg",
+      "/images/estoque/vw-13180-bau-2022/08.jpg",
+      "/images/estoque/vw-13180-bau-2022/09.jpg",
+      "/images/estoque/vw-13180-bau-2022/10.jpg",
+      "/images/estoque/vw-13180-bau-2022/11.jpg",
+      "/images/estoque/vw-13180-bau-2022/12.jpg",
+      "/images/estoque/vw-13180-bau-2022/13.jpg",
+      "/images/estoque/vw-13180-bau-2022/14.jpg",
+      "/images/estoque/vw-13180-bau-2022/15.jpg",
+      "/images/estoque/vw-13180-bau-2022/16.jpg",
+      "/images/estoque/vw-13180-bau-2022/17.jpg",
+      "/images/estoque/vw-13180-bau-2022/18.jpg",
+      "/images/estoque/vw-13180-bau-2022/19.jpg",
+    ],
   },
 ];
 
